@@ -1,6 +1,6 @@
 *{
     box-sizing: border-box;
-    font-family: Muli, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
+    font-family: Mulish, Muli, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
     margin: 0;
     padding: 0;
 }
@@ -31,8 +31,12 @@ body{
 h1,h2,h3,h4{
     color: var(--color-clarence);
     line-height: 1.5;
-    text-transform: uppercase;
-    font-family: "Saira Extra Condensed", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    text-transform: none;
+    letter-spacing: -0.01em;
+    font-family: "Fraunces", Georgia, "Times New Roman", serif;
+}
+h1 *, h2 *, h3 *, h4 *{
+    font-family: inherit;
 }
 h2{
     font-size: 2.5rem;
@@ -161,14 +165,18 @@ ul{
     padding-top: 5rem;
 }
 #about .title{
-    text-transform: uppercase;
+    text-transform: none;
     font-weight: bold;
 }
 #about .title h1{
-    font-size: 40px;
+    font-size: 52px;
+    line-height: 1.15;
+    font-weight: 600;
+    margin-bottom: 10px;
 }
 #about .title h1 span{
     color: var(--brown);
+    font-weight: 600;
 }
 #about .title p{
     line-height: 1.5;
