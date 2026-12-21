@@ -88,19 +88,20 @@
   .content{ margin-top: var(--nav-h); }
   [id]{ scroll-margin-top: var(--nav-h); }
 
-  .menu{ position:relative; }
+  .menu{ position:static; }
   .icon-nav{ cursor:pointer; position:relative; z-index:1002; -webkit-tap-highlight-color:transparent; }
 
   /* drop menu under the header */
   .navigation .menu ul{
-    position: absolute;
-    top: calc(var(--nav-h) - 4px);
-    left: 16px;
-    right: 16px;
+    position: fixed;
+    top: var(--nav-h);
+    left: 0;
+    right: 0;
     margin: 0;
-    padding: 8px 0;
+    padding: 8px 16px;
     list-style: none;
-    background: transparent;
+    background: var(--brown, #b0623f);
+    box-shadow: 0 8px 16px rgba(0,0,0,.18);
     display: block !important;       /* layout so we can animate height */
     max-height: 0;                   /* hidden by default */
     overflow: hidden;
