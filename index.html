@@ -1,444 +1,439 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ajinkya Desai | Data &amp; AI Engineer</title>
-    <meta name="description" content="Ajinkya Desai, data and AI engineer in the Bay Area. Data pipelines, API integrations and Claude agents with evals." />
-    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="icon" href="images/favicon.ico" sizes="any" />
-    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Mulish:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css" integrity="sha512-SzlrxWUlpfuzQ+pcUCosxcglQRNAq/DZjVsC0lE40xsADsfeQoEypE+enwcOiGjk/bSuGGKHEyjSoQ1zVisanQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <!-- CSS -->
-    <link rel="stylesheet" href="CSS/style.css" />
-    <style>
-    /* ⬇️ paste the CSS I gave you here */
-    :root{ --accent:#fff; --hover-bg:rgba(255,255,255,.15); --active-bg:rgba(255,255,255,.28); }
-    .menu a{display:block;padding:.6rem .9rem;border-radius:8px;color:#f2d5c7;text-decoration:none;transition:background-color .2s,color .2s,transform .06s}
-    .menu a:hover,.menu a:focus-visible{color:#fff;background:transparent;transform:translateX(2px);outline:none}
-    .menu a.active{color:var(--accent);font-weight:800;background:var(--active-bg)}
-    .menu a.active::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:middle}
-    html{scroll-behavior:smooth}
-    /* WHITE-ONLY HIGHLIGHT — put this LAST in your CSS */
-
-    /* Hover/focus: white text, no background */
-    .menu a:hover,
-    .menu a:focus-visible{
-      color:#fff;
-      background:transparent !important;
-      transform: translateX(2px);
-      outline:none;
-    }
-    
-    /* Active/current section: white text, no background */
-    .menu a.active{
-      color:#fff;
-      font-weight:800;           /* keep the bold if you like */
-      background:transparent !important;
-    }
-
-    /* Kill the dot/badge that was showing on active */
-    .menu a.active::before{
-     content:none !important;
-    }
-
-    .navigation .menu ul li a:hover,
-    .navigation .menu ul li a:focus-visible{ 
-      color:#fff; 
-      background:transparent !important; 
-    }
-    .navigation .menu ul li a.active{
-      color:#fff; 
-      background:transparent !important; 
-    }
-    .navigation .menu ul li a.active::before{ content:none !important; }
-
-    
-    
-    
-    /* Optional: always allow vertical scrolling on mobile */
-    @media (max-width: 989px){
-      body{ overflow-y: auto; }
-    }
-
-    </style>
-
-    <style>
-    :root { --nav-h: 64px; }
-    
-    /* --- Mobile drawer (no overlay) --- */
-  @media (max-width: 989px){
-  /* keep top bar fixed; name never moves */
-   .navigation{
-    position: fixed; top:0; left:0; right:0;
-    height: var(--nav-h);
-    display:flex; align-items:center; justify-content:space-between;
-    padding:10px 16px; z-index:1000;
-    overflow: visible !important;          /* <— so the dropdown can show */
-   }
-
-  /* content sits below bar; anchors not hidden */
-  .content{ margin-top: var(--nav-h); }
-  [id]{ scroll-margin-top: var(--nav-h); }
-
-  .menu{ position:static; }
-  .icon-nav{ cursor:pointer; position:relative; z-index:1002; -webkit-tap-highlight-color:transparent; }
-
-  /* drop menu under the header */
-  .navigation .menu ul{
-    position: fixed;
-    top: var(--nav-h);
-    left: 0;
-    right: 0;
-    margin: 0;
-    padding: 8px 16px;
-    list-style: none;
-    background: var(--brown, #b0623f);
-    box-shadow: 0 8px 16px rgba(0,0,0,.18);
-    display: block !important;       /* layout so we can animate height */
-    max-height: 0;                   /* hidden by default */
-    overflow: hidden;
-    transform: translateY(-6px);
-    opacity: 0;
-    pointer-events: none;
-    transition: max-height .25s ease, transform .2s ease, opacity .2s ease;
-    z-index: 1001;
-   }
-   .navigation .menu.is-open ul{
-    max-height: 380px;               /* enough to reveal links */
-    transform: translateY(0);
-    opacity: 1;
-    pointer-events: auto;
-    display: block !important;
-   }
-
-   .navigation .menu ul li{ list-style:none; }
-   .navigation .menu ul li a{ display:block; text-align:left; }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ajinkya Desai | Data &amp; AI Engineer</title>
+<meta name="description" content="Ajinkya Desai, data and AI engineer in the Bay Area. Data pipelines, API integrations and Claude agents with evals." />
+<meta name="theme-color" content="#b0623f" />
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="icon" href="images/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css" integrity="sha512-SzlrxWUlpfuzQ+pcUCosxcglQRNAq/DZjVsC0lE40xsADsfeQoEypE+enwcOiGjk/bSuGGKHEyjSoQ1zVisanQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<style>
+:root{
+  --bg:#fbf6ef; --bg2:#f4e9dc; --card:#ffffff; --ink:#2b211b; --muted:#6f6158; --line:#ead9c7;
+  --brand:#b0623f; --brand2:#d98a3d; --sky:#5aa6c8; --mint:#3f9d82; --glow:rgba(176,98,63,.18);
+  --shadow:0 10px 30px rgba(73,44,26,.10); --nav-h:64px; --radius:18px;
 }
-/* keep the rest of your styles (hover/active, scroll-behavior) as-is */
+:root[data-theme="dark"]{
+  --bg:#17120f; --bg2:#211913; --card:#241c17; --ink:#f4ebe2; --muted:#c2b2a5; --line:#3a2e26;
+  --brand:#e08a5f; --brand2:#f0ab5a; --sky:#7cc3e0; --mint:#62c3a6; --glow:rgba(224,138,95,.22);
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17120f; --bg2:#211913; --card:#241c17; --ink:#f4ebe2; --muted:#c2b2a5; --line:#3a2e26;
+    --brand:#e08a5f; --brand2:#f0ab5a; --sky:#7cc3e0; --mint:#62c3a6; --glow:rgba(224,138,95,.22);
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 12px)}
+body{font-family:Mulish,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 
-    
-    /* hide any overlay you may have added earlier */
-    .menu-overlay{ display:none !important; }
-    
-    /* white-only highlight */
-    .menu a:hover, .menu a:focus-visible{ color:#fff; background:transparent !important; transform:translateX(2px); outline:none; }
-    .menu a.active{ color:#fff; font-weight:800; background:transparent !important; }
-    .menu a.active::before{ content:none !important; }
-    
-    html{ scroll-behavior: smooth; }
+/* background blobs */
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.35;z-index:-1;pointer-events:none;animation:float 18s ease-in-out infinite}
+.b1{width:420px;height:420px;background:var(--brand2);top:-120px;right:-120px}
+.b2{width:360px;height:360px;background:var(--sky);bottom:-140px;left:-120px;animation-delay:-6s}
+.b3{width:260px;height:260px;background:var(--brand);top:45%;left:55%;opacity:.18;animation-delay:-12s}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-40px)}}
 
-    /* Show job titles, company names and section headings in normal case */
-    .content .section h3,
-    .content .section h4{ text-transform: none !important; }
-    </style>
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:50;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800}
+.logo span.mark{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;font-family:Fraunces,serif;background:linear-gradient(135deg,var(--brand),var(--brand2))}
+.links{display:flex;gap:22px;list-style:none;align-items:center}
+.links a{font-weight:600;font-size:.95rem;color:var(--muted);position:relative}
+.links a:hover,.links a.active{color:var(--brand)}
+.links a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--brand);transition:width .25s}
+.links a:hover::after,.links a.active::after{width:100%}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.menu-btn{display:none}
 
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:calc(var(--nav-h) + 30px) 0 50px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.hello{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:.85rem;color:var(--mint)}
+.hello .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 var(--mint);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(63,157,130,.6)}70%{box-shadow:0 0 0 10px rgba(63,157,130,0)}100%{box-shadow:0 0 0 0 rgba(63,157,130,0)}}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);margin:18px 0 8px}
+.grad{background:linear-gradient(90deg,var(--brand),var(--brand2),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.typed{font-size:clamp(1.2rem,2.6vw,1.6rem);font-weight:800;color:var(--muted);min-height:2.2em}
+.typed b{color:var(--brand)}
+.caret{display:inline-block;width:3px;height:1.1em;background:var(--brand);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{color:var(--muted);font-size:1.08rem;max-width:560px;margin:10px 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:800;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:0 8px 22px var(--glow)}
+.btn.ghost{border:2px solid var(--brand);color:var(--brand)}
+.socials{display:flex;gap:10px;margin-top:22px}
+.socials a{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--ink);transition:.2s}
+.socials a:hover{color:#fff;background:var(--brand);border-color:var(--brand);transform:translateY(-3px)}
+.photo{position:relative;justify-self:center;width:min(340px,80vw);aspect-ratio:1}
+.photo::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(var(--brand),var(--brand2),var(--sky),var(--mint),var(--brand));animation:spin 10s linear infinite}
+.photo::after{content:"";position:absolute;inset:-6px;border-radius:50%;background:var(--bg)}
+.photo img{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;object-fit:cover}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge{position:absolute;z-index:2;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:14px;padding:8px 12px;font-weight:800;font-size:.85rem;display:flex;gap:8px;align-items:center;animation:bob 4s ease-in-out infinite}
+.badge i{color:var(--brand)}
+.badge.t1{top:6%;left:-12%}.badge.t2{bottom:10%;right:-14%;animation-delay:-2s}.badge.t3{bottom:-4%;left:4%;animation-delay:-1s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 
-       
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:center;box-shadow:var(--shadow)}
+.stat i{font-size:1.4rem;color:var(--brand2)}
+.stat .num{font-family:Fraunces,serif;font-size:2.1rem;font-weight:700;margin-top:6px}
+.stat p{color:var(--muted);font-size:.9rem;font-weight:600}
+
+/* sections */
+section{padding:90px 0}
+.kicker{color:var(--brand);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}
+.title{font-size:clamp(1.8rem,4vw,2.6rem);margin:6px 0 34px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.show{opacity:1;transform:none}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.about p{color:var(--muted);margin-bottom:12px}
+.about p strong{color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tag{padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;background:var(--bg2);color:var(--ink);border:1px solid var(--line)}
+.tag.hot{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border:0}
+.skill-group{margin-bottom:16px}
+.skill-group h4{font-size:.95rem;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.skill-group h4 i{color:var(--brand)}
+.chip{display:inline-block;padding:5px 11px;margin:0 6px 6px 0;border-radius:8px;font-size:.82rem;font-weight:600;border:1px solid var(--line);background:var(--bg);transition:.2s}
+.chip:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-2px)}
+
+/* timeline */
+.timeline{position:relative;margin-left:10px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:3px;border-radius:3px;background:linear-gradient(var(--brand),var(--brand2),var(--sky))}
+.tl{position:relative;padding-left:44px;margin-bottom:22px}
+.tl::before{content:"";position:absolute;left:0;top:26px;width:19px;height:19px;border-radius:50%;background:var(--card);border:4px solid var(--brand)}
+.tl .card{transition:transform .25s,box-shadow .25s}
+.tl .card:hover{transform:translateX(6px);box-shadow:0 14px 34px var(--glow)}
+.tl-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tl h3{font-size:1.2rem}
+.org{color:var(--brand);font-weight:800}
+.when{font-size:.85rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.tl ul{margin:10px 0 0 18px;color:var(--muted)}
+.tl li{margin-bottom:6px}
+
+/* projects */
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.proj{display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.proj:hover{transform:translateY(-6px);box-shadow:0 18px 40px var(--glow)}
+.proj.featured{grid-column:span 3;display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center}
+.proj .ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand2));margin-bottom:14px}
+.proj .ico.sky{background:linear-gradient(135deg,var(--sky),var(--mint))}
+.proj h3{font-size:1.35rem}
+.proj .sub{color:var(--brand);font-weight:700;font-size:.92rem;margin:2px 0 10px}
+.proj p{color:var(--muted);font-size:.95rem}
+.ribbon{position:absolute;top:16px;right:-38px;transform:rotate(35deg);background:var(--mint);color:#fff;font-weight:800;font-size:.72rem;padding:4px 44px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.metric{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.metric b{font-family:Fraunces,serif;font-size:1.6rem;color:var(--brand)}
+.metric span{display:block;color:var(--muted);font-size:.82rem;font-weight:600}
+.proj .tags{margin-top:auto;padding-top:14px}
+.proj a.more{margin-top:14px;font-weight:800;color:var(--brand);display:inline-flex;gap:6px;align-items:center}
+
+/* certs + edu */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.cert{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.cert:last-child{border-bottom:0}
+.cert i{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--bg2);color:var(--brand);flex:none}
+.cert .pill{margin-left:auto;font-size:.72rem;font-weight:800;color:var(--mint);border:1px solid var(--mint);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.edu{margin-bottom:18px}
+.edu h3{font-size:1.15rem}
+.edu .org{font-size:.95rem}
+
+/* contact */
+.contact{text-align:center;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:28px;padding:56px 24px;box-shadow:0 20px 50px var(--glow)}
+.contact h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.contact p{opacity:.92;max-width:560px;margin:12px auto 24px}
+.contact .btn{background:#fff;color:var(--brand)}
+.contact .btn.line{background:transparent;color:#fff;border:2px solid #fff}
+footer{text-align:center;color:var(--muted);font-size:.88rem;padding:30px 0 40px}
+.top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:.3s}
+.top.show{opacity:1;pointer-events:auto}
+
+@media (max-width:900px){
+  .hero .wrap,.about-grid,.two{grid-template-columns:1fr}
+  .photo{order:-1;width:min(240px,64vw);margin-bottom:10px}
+  .badge.t1{left:-6%}.badge.t2{right:-6%}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .proj-grid{grid-template-columns:1fr}
+  .proj.featured{grid-column:auto;grid-template-columns:1fr}
+  .menu-btn{display:grid}
+  .links{position:fixed;top:var(--nav-h);left:0;right:0;flex-direction:column;gap:0;padding:8px 16px 14px;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow);display:none}
+  .links.open{display:flex}
+  .links li{width:100%}
+  .links a{display:block;padding:12px 4px;font-size:1rem;color:var(--ink)}
+  .links a::after{display:none}
+  section{padding:70px 0}
+}
+@media (max-width:480px){
+  .badge{font-size:.72rem;padding:6px 9px}
+  .stat{padding:16px}.stat .num{font-size:1.7rem}
+  .metrics{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-    <!-- -------------------------------- -->
-    <!--          Navigation Bar          -->
-    <!-- -------------------------------- -->
-    <div class="navigation">
-        <div class="name-img">
-            <a href="#about">Ajinkya Desai</a>
-            <div class="img">
-                <!-- Replace with your photo at images/profile.jpg -->
-                <img src="images/profile.jpg" alt="Ajinkya Desai" />
-            </div>
-        </div>
-        <div class="menu">
-            <div class="icon-nav"><i class="fa-solid fa-bars"></i></div>
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#interests">Interests</a></li>
-                <li><a href="#awards">Awards</a></li>
-            </ul>
-        </div>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<nav>
+  <div class="wrap">
+    <a href="#home" class="logo"><span class="mark">AD</span>Ajinkya Desai</a>
+    <div style="display:flex;align-items:center;gap:14px">
+      <ul class="links" id="links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#credentials">Credentials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="icon-btn" id="theme" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+      <button class="icon-btn menu-btn" id="menu" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
     </div>
+  </div>
+</nav>
 
-    <!-- -------------------------------- -->
-    <!--              Content              -->
-    <!-- -------------------------------- -->
-    <div class="content">
-
-        <!-- -------------------------------- -->
-        <!--               About              -->
-        <!-- -------------------------------- -->
-        <div id="about">
-            <div class="title">
-                <h1>Ajinkya <span>Desai</span></h1>
-                <p>
-                    Bay Area, CA · +1-408-829-8940 ·
-                    <span><a href="mailto:ajinkyadesai11@gmail.com">ajinkyadesai11@gmail.com</a></span>
-                </p>
-            </div>
-            <p>
-                Data and AI engineer with 4+ years across software, data and consulting. I build data pipelines, API integrations and Claude agents tested with evals, and I work closely with the business teams who use them, from requirements to reliable delivery.
-            </p>
-            <div class="icons-connect">
-                <a href="https://www.linkedin.com/in/ajinkyandesai/" target="_blank" rel="noopener" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="https://github.com/ajinkyadesai-git" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
-                <a href="mailto:ajinkyadesai11@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
-                <a href="Resume/Resume_Ajinkya_Desai.pdf" target="_blank" rel="noopener" title="Resume"><i class="fas fa-file-lines"></i></a>
-            </div>
-        </div>
-
-        <!-- -------------------------------- -->
-        <!--            Experience             -->
-        <!-- -------------------------------- -->
-        <div id="experience">
-            <h2>Experience</h2>
-
-            <div class="section">
-                <div class="article">
-                    <h3>Associate Consultant (Data &amp; Integrations)</h3>
-                    <h4>Connor Group</h4>
-                    <p>
-                        Built Python, Workato and Boomi integrations moving records between NetSuite (ERP) and Salesforce and HubSpot (CRMs), cutting manual processing by about 70%. Maintained 12+ production API integrations across 6 record types with field mappings, response validation and exception handling. Built weekly validation metrics for a Fortune 100 technology client's procure-to-pay process, reporting pass/fail rates and failure causes to client leadership. Led an internal generative AI prototype that answers finance questions over NetSuite and Snowflake warehouse data.
-                    </p>
-                </div>
-                <p class="date">Sep 2025 – Oct 2026 · San Francisco Bay Area</p>
-            </div>
-
-            <div class="section">
-                <div class="article">
-                    <h3>Data Analyst Intern (Data Engineering)</h3>
-                    <h4>Miller Center for Global Impact · eWAKA project</h4>
-                    <p>
-                        Built Python ETL pipelines that unified 6 siloed third-party sources (GPS and battery APIs, delivery platforms, battery-swap logs) for a Kenya-based EV fleet startup. Automated 10+ daily data quality and system health checks in SQL, Python and BigQuery, reducing operational errors about 80%. Delivered Metabase dashboards on battery charge, rider performance and earnings, saving the ops team 10+ hours a week and supporting 18% higher fleet uptime.
-                    </p>
-                </div>
-                <p class="date">Dec 2024 – Sep 2025 · Santa Clara, CA</p>
-            </div>
-
-            <div class="section">
-                <div class="article">
-                    <h3>Technical Product Program Management Intern</h3>
-                    <h4>Miller Center for Global Impact · BoxPower project</h4>
-                    <p>
-                        Built 3 SQL and Python ETL pipelines feeding forecasting and pricing-analysis workflows, plus 4 Tableau dashboards used by executives and senior leadership.
-                    </p>
-                </div>
-                <p class="date">Jul 2024 – Dec 2024 · Santa Clara, CA</p>
-            </div>
-
-            <div class="section">
-                <div class="article">
-                    <h3>Practicum: GenAI and Analytics</h3>
-                    <h4>Palo Alto Networks · Financial Benchmarking</h4>
-                    <p>
-                        Standardized SQL datasets in BigQuery and defined shared KPI trees covering 12+ metrics so financial analysts used one set of definitions, published in Tableau executive dashboards, cutting recurring benchmarking effort by about 80%.
-                    </p>
-                </div>
-                <p class="date">Feb 2024 – Jun 2024 · Santa Clara, CA</p>
-            </div>
-
-            <div class="section">
-                <div class="article">
-                    <h3>Technical Consultant L1 (Software Engineer)</h3>
-                    <h4>Mastek (formerly Evosys)</h4>
-                    <p>
-                        Shipped native (Java/Android, Swift/iOS) and React Native apps for 5+ enterprise EMEA clients to the App Store and Google Play, with Java REST API integrations to Oracle databases. Wrote the SQL behind product-analytics dashboards, improving stakeholder visibility by 15%.
-                    </p>
-                </div>
-                <p class="date">Apr 2019 – Oct 2021 · Ahmedabad, India</p>
-            </div>
-        </div>
-
-        <!-- -------------------------------- -->
-        <!--             Projects             -->
-        <!-- -------------------------------- -->
-        <div id="projects">
-            <h2>Projects</h2>
-
-            <div class="section">
-                <div class="article">
-                    <h3>Job Radar</h3>
-                    <h4>Open-source job market data platform and AI agent</h4>
-                    <p>
-                        Daily pipeline ingesting ~15,000 open jobs from 74 companies into S3 and Databricks (Auto Loader, idempotent Delta MERGE), with 9 dbt models gated by 53 data tests and linked to 554K public Department of Labor wage filings at a 96% employer match rate. Full-stack app with FastAPI on AWS Lambda, DynamoDB and EventBridge (Docker, Terraform) and a React/TypeScript site on CloudFront, covered by 235 Python and 8 web tests in CI. A Claude SQL agent answers questions over the data at 56/57 eval accuracy; moving to Haiku held 40/40 at 17x lower cost.
-                    </p>
-                </div>
-                <p class="date">Oct 2026 – Dec 2026</p>
-            </div>
-
-            <div class="section">
-                <div class="article">
-                    <h3>SprintPilot</h3>
-                    <h4>LangGraph ticket-to-story agent</h4>
-                    <p>
-                        LangGraph and Claude API agent that turns tickets into user stories (draft, reflect and revise nodes with an LLM-as-judge loop), with human-in-the-loop approval before creating GitHub issues. An 18-ticket eval suite in CI, including prompt injection and PII leakage checks, raised the core pass rate from 60% to 100%.
-                    </p>
-                </div>
-                <p class="date">Jul 2025 – Sep 2025</p>
-            </div>
-
-            <div class="section">
-                <div class="article">
-                    <h3>Movie Recommendation System</h3>
-                    <h4>Machine learning</h4>
-                    <p>
-                        KNN and SVD recommenders on 25M MovieLens ratings, tuned with GridSearchCV to a test RMSE of 0.72.
-                    </p>
-                </div>
-                <p class="date">Jan 2024 – Mar 2024</p>
-            </div>
-        </div>
-
-        <!-- -------------------------------- -->
-        <!--            Education              -->
-        <!-- -------------------------------- -->
-        <div id="education">
-            <h2>Education</h2>
-
-            <div class="section">
-                <div class="article">
-                    <h3>Santa Clara University</h3>
-                    <h4>M.S. Information Systems</h4>
-                    <p>Focus: AI and Product Analytics</p>
-                </div>
-                <p class="date">2025 · Santa Clara, CA</p>
-            </div>
-
-            <div class="section">
-                <div class="article">
-                    <h3>MIT Academy of Engineering</h3>
-                    <h4>B.E. Electronics and Telecommunication</h4>
-                </div>
-                <p class="date">2017 · Pune, India</p>
-            </div>
-        </div>
-
-        <!-- -------------------------------- -->
-        <!--               Skills              -->
-        <!-- -------------------------------- -->
-        <div id="skills">
-            <h2>Skills</h2>
-
-            <div class="section">
-                <h3>Programming & Tools</h3>
-                <div class="lang">
-                    <i class="fab fa-python" title="Python"></i>
-                    <i class="fas fa-database" title="SQL"></i>
-                    <i class="fas fa-chart-line" title="Analytics / BI"></i>
-                    <i class="fab fa-git-alt" title="Git/GitHub"></i>
-                    <i class="fab fa-google" title="BigQuery / GCP"></i>
-                </div>
-                <p style="margin-top:.5rem;">
-                    <strong>Languages:</strong> Python, SQL, TypeScript, JavaScript, Java • React, React Native<br />
-                    <strong>Data:</strong> Databricks (PySpark, Delta), dbt, Kafka, BigQuery, Snowflake • ETL/ELT, dimensional modeling, data quality tests<br />
-                    <strong>Cloud and backend:</strong> AWS (Lambda, S3, DynamoDB, EventBridge, CloudFront), Terraform, Docker • FastAPI, REST APIs, CI/CD<br />
-                    <strong>BI:</strong> Tableau, Looker, Metabase, Power BI<br />
-                    <strong>Integrations and systems:</strong> Workato, Boomi, Webhooks • NetSuite, Salesforce, HubSpot<br />
-                    <strong>AI:</strong> Claude API tool-use agents, MCP, RAG, evals and guardrails • Claude Code • LLM APIs (Gemini, OpenAI)
-                </p>
-            </div>
-
-            <div class="section">
-                <h3>Core Competencies</h3>
-                <ul>
-                    <li><i class="fas fa-check"></i> Data Pipelines &amp; ETL</li>
-                    <li><i class="fas fa-check"></i> LLM Agents with Evals</li>
-                    <li><i class="fas fa-check"></i> Workflow Automation &amp; API Integration</li>
-                    <li><i class="fas fa-check"></i> Enterprise System Integration (ERP &amp; CRM)</li>
-                    <li><i class="fas fa-check"></i> SQL Data Modeling &amp; KPI Framework Design</li>
-                    <li><i class="fas fa-check"></i> Stakeholder Reporting &amp; Cross-Team Coordination</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- -------------------------------- -->
-        <!--              Interests            -->
-        <!-- -------------------------------- -->
-        <div id="interests">
-            <h2>Interests</h2>
-            <p>
-                Software engineering, data engineering and applied AI: building practical technology that connects systems, data and people.
-            </p>
-            <p>
-                Outside work I enjoy hiking, fitness and exploring ideas where technology meets business growth. Supporter of DEI and Net Impact.
-            </p>
-        </div>
-
-        <!-- -------------------------------- -->
-        <!--         Awards & Certifications   -->
-        <!-- -------------------------------- -->
-        <div id="awards">
-            <h2>Awards &amp; Certifications</h2>
-            <ul>
-                <li><i class="fas fa-trophy text-warning"></i> Microsoft Azure AI Engineer Associate</li>
-                <li><i class="fas fa-trophy text-warning"></i> Google Project Management Certificate</li>
-                <li><i class="fas fa-trophy text-warning"></i> Google Data Analytics Professional Certificate</li>
-                <li><i class="fas fa-trophy text-warning"></i> Certified Scrum Product Owner (CSPO)</li>
-                <li><i class="fas fa-trophy text-warning"></i> Workato Automation Pro II</li>
-                <li><i class="fas fa-trophy text-warning"></i> Stanford, Mastering Generative AI for Product Innovation</li>
-                <li><i class="fas fa-trophy text-warning"></i> VP, SCU AI Club: organized ML and LLM product demos and workshops</li>
-            </ul>
-        </div>
-
+<header class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <span class="hello"><span class="dot"></span>Open to data and AI engineering roles</span>
+      <h1>Hi, I'm <span class="grad">Ajinkya Desai</span></h1>
+      <div class="typed">I build <b id="typed"></b><span class="caret"></span></div>
+      <p class="lead">Data and AI engineer in the Bay Area with 4+ years across software, data and consulting. I turn messy business data into reliable pipelines, clean models and AI agents that teams actually trust.</p>
+      <div class="btns">
+        <a class="btn primary" href="Resume/Resume_Ajinkya_Desai.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-file-arrow-down"></i>Download Resume</a>
+        <a class="btn ghost" href="#contact"><i class="fa-regular fa-paper-plane"></i>Get in Touch</a>
+      </div>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/ajinkyandesai/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://github.com/ajinkyadesai-git" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="mailto:ajinkyadesai11@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
     </div>
- 
+    <div class="photo">
+      <img src="images/profile.jpg" alt="Ajinkya Desai" />
+      <div class="badge t1"><i class="fa-solid fa-database"></i>Data pipelines</div>
+      <div class="badge t2"><i class="fa-solid fa-robot"></i>AI agents</div>
+      <div class="badge t3"><i class="fa-solid fa-plug"></i>Integrations</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats reveal">
+    <div class="stat"><i class="fa-solid fa-briefcase"></i><div class="num" data-count="4" data-suffix="+">4+</div><p>Years experience</p></div>
+    <div class="stat"><i class="fa-solid fa-layer-group"></i><div class="num" data-count="15" data-suffix="K">15K</div><p>Jobs ingested daily</p></div>
+    <div class="stat"><i class="fa-solid fa-plug-circle-check"></i><div class="num" data-count="12" data-suffix="+">12+</div><p>Production integrations</p></div>
+    <div class="stat"><i class="fa-solid fa-bullseye"></i><div class="num" data-count="98" data-suffix="%">98%</div><p>Agent eval accuracy (56/57)</p></div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="kicker">About me</div>
+    <h2 class="title reveal">Where data meets the business</h2>
+    <div class="about-grid">
+      <div class="card about reveal">
+        <p>I started as a <strong>software engineer</strong> shipping mobile apps and REST integrations for enterprise clients, then moved into <strong>data and consulting</strong>, connecting ERP and CRM systems and building the pipelines and dashboards leaders rely on.</p>
+        <p>Today I focus on <strong>data engineering and applied AI</strong>: dbt and Databricks pipelines with real data tests, and Claude agents I measure with evals before anyone depends on them.</p>
+        <p>What I enjoy most is sitting with the people who use the data, understanding the question behind the request, and shipping something reliable.</p>
+        <div class="tags">
+          <span class="tag hot">Data Engineer</span><span class="tag hot">AI Builder</span>
+          <span class="tag">Consultant</span><span class="tag">Hiker</span><span class="tag">Fitness</span><span class="tag">Net Impact</span>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="skill-group"><h4><i class="fa-solid fa-code"></i>Languages</h4>
+          <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Java</span><span class="chip">React</span></div>
+        <div class="skill-group"><h4><i class="fa-solid fa-database"></i>Data</h4>
+          <span class="chip">Databricks</span><span class="chip">PySpark</span><span class="chip">Delta</span><span class="chip">dbt</span><span class="chip">Kafka</span><span class="chip">Airflow</span><span class="chip">BigQuery</span><span class="chip">Snowflake</span></div>
+        <div class="skill-group"><h4><i class="fa-solid fa-cloud"></i>Cloud and backend</h4>
+          <span class="chip">AWS Lambda</span><span class="chip">S3</span><span class="chip">DynamoDB</span><span class="chip">EventBridge</span><span class="chip">Terraform</span><span class="chip">Docker</span><span class="chip">FastAPI</span></div>
+        <div class="skill-group"><h4><i class="fa-solid fa-robot"></i>AI</h4>
+          <span class="chip">Claude API</span><span class="chip">Tool-use agents</span><span class="chip">MCP</span><span class="chip">RAG</span><span class="chip">Evals</span><span class="chip">LangGraph</span></div>
+        <div class="skill-group"><h4><i class="fa-solid fa-chart-column"></i>BI and integrations</h4>
+          <span class="chip">Tableau</span><span class="chip">Looker</span><span class="chip">Metabase</span><span class="chip">Workato</span><span class="chip">Boomi</span><span class="chip">NetSuite</span><span class="chip">Salesforce</span><span class="chip">HubSpot</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="kicker">Experience</div>
+    <h2 class="title reveal">The journey so far</h2>
+    <div class="timeline">
+      <div class="tl reveal"><div class="card">
+        <div class="tl-head"><div><h3>Associate Consultant (Data &amp; Integrations)</h3><div class="org">Connor Group</div></div><div class="when">Sep 2025 - Oct 2026 · Bay Area</div></div>
+        <ul>
+          <li>Built Python, Workato and Boomi integrations between NetSuite, Salesforce and HubSpot, cutting manual processing by about 70%.</li>
+          <li>Maintained 12+ production API integrations across 6 record types with validation and exception handling.</li>
+          <li>Built weekly procure-to-pay validation metrics for a Fortune 100 technology client and led an internal GenAI prototype over NetSuite and Snowflake data.</li>
+        </ul>
+      </div></div>
+      <div class="tl reveal"><div class="card">
+        <div class="tl-head"><div><h3>Data Analyst Intern (Data Engineering)</h3><div class="org">Miller Center · eWAKA</div></div><div class="when">Dec 2024 - Sep 2025 · Santa Clara</div></div>
+        <ul>
+          <li>Unified 6 siloed sources (GPS, battery APIs, delivery platforms) with Python ETL for a Kenya-based EV fleet startup.</li>
+          <li>Automated 10+ daily data quality checks in SQL, Python and BigQuery, reducing operational errors about 80%.</li>
+          <li>Metabase dashboards saved the ops team 10+ hours a week and supported 18% higher fleet uptime.</li>
+        </ul>
+      </div></div>
+      <div class="tl reveal"><div class="card">
+        <div class="tl-head"><div><h3>Technical Product Program Management Intern</h3><div class="org">Miller Center · BoxPower</div></div><div class="when">Jul 2024 - Dec 2024 · Santa Clara</div></div>
+        <ul><li>Built 3 SQL and Python ETL pipelines for forecasting and pricing analysis, plus 4 Tableau dashboards for executives.</li></ul>
+      </div></div>
+      <div class="tl reveal"><div class="card">
+        <div class="tl-head"><div><h3>Practicum: GenAI and Analytics</h3><div class="org">Palo Alto Networks</div></div><div class="when">Feb 2024 - Jun 2024 · Santa Clara</div></div>
+        <ul><li>Standardized BigQuery datasets and a shared KPI tree of 12+ metrics in Tableau, cutting recurring benchmarking effort by about 80%.</li></ul>
+      </div></div>
+      <div class="tl reveal"><div class="card">
+        <div class="tl-head"><div><h3>Technical Consultant L1 (Software Engineer)</h3><div class="org">Mastek (formerly Evosys)</div></div><div class="when">Apr 2019 - Oct 2021 · Ahmedabad</div></div>
+        <ul>
+          <li>Shipped native (Java/Android, Swift/iOS) and React Native apps for 5+ enterprise EMEA clients, with Java REST APIs to Oracle databases.</li>
+          <li>Wrote the SQL behind product-analytics dashboards, improving stakeholder visibility by 15%.</li>
+        </ul>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="kicker">Projects</div>
+    <h2 class="title reveal">Things I've built</h2>
+    <div class="proj-grid">
+      <div class="card proj featured reveal">
+        <div class="ribbon">FEATURED</div>
+        <div>
+          <div class="ico"><i class="fa-solid fa-satellite-dish"></i></div>
+          <h3>Job Radar</h3>
+          <div class="sub">Open-source job market data platform and AI agent</div>
+          <p>A daily pipeline that pulls open jobs from 74 companies into S3 and Databricks (Auto Loader, idempotent Delta MERGE), models them with dbt and links them to public Department of Labor wage filings. A full-stack app on AWS serves it, and a Claude SQL agent answers questions over the data.</p>
+          <div class="tags"><span class="tag">Databricks</span><span class="tag">dbt</span><span class="tag">FastAPI</span><span class="tag">AWS Lambda</span><span class="tag">React</span><span class="tag">Terraform</span><span class="tag">Claude</span></div>
+          <a class="more" href="https://github.com/ajinkyadesai-git" target="_blank" rel="noopener">View on GitHub <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="metrics">
+          <div class="metric"><b>~15K</b><span>open jobs ingested daily</span></div>
+          <div class="metric"><b>53</b><span>dbt data tests gating 9 models</span></div>
+          <div class="metric"><b>554K</b><span>wage filings linked, 96% match</span></div>
+          <div class="metric"><b>56/57</b><span>SQL agent eval accuracy</span></div>
+          <div class="metric"><b>235</b><span>Python tests in CI</span></div>
+          <div class="metric"><b>17x</b><span>cheaper on Haiku, 40/40 held</span></div>
+        </div>
+      </div>
+      <div class="card proj reveal">
+        <div class="ico sky"><i class="fa-solid fa-diagram-project"></i></div>
+        <h3>SprintPilot</h3>
+        <div class="sub">LangGraph ticket-to-story agent</div>
+        <p>Turns tickets into user stories with draft, reflect and revise nodes and an LLM-as-judge loop, plus human approval before creating GitHub issues. An 18-ticket eval suite in CI raised the pass rate from 60% to 100%.</p>
+        <div class="tags"><span class="tag">LangGraph</span><span class="tag">Claude API</span><span class="tag">Evals</span></div>
+      </div>
+      <div class="card proj reveal">
+        <div class="ico"><i class="fa-solid fa-car-battery"></i></div>
+        <h3>eWAKA Fleet Data</h3>
+        <div class="sub">EV fleet data platform</div>
+        <p>Python ETL into BigQuery joining 6 sources, 10+ automated quality checks and Metabase dashboards that helped a Kenyan EV fleet reach 18% higher uptime.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">BigQuery</span><span class="tag">Metabase</span></div>
+      </div>
+      <div class="card proj reveal">
+        <div class="ico sky"><i class="fa-solid fa-film"></i></div>
+        <h3>Movie Recommender</h3>
+        <div class="sub">Machine learning</div>
+        <p>KNN and SVD recommenders on 25M MovieLens ratings, tuned with GridSearchCV to a test RMSE of 0.72.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">SVD</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="credentials">
+  <div class="wrap">
+    <div class="kicker">Credentials</div>
+    <h2 class="title reveal">Education and certifications</h2>
+    <div class="two">
+      <div class="card reveal">
+        <div class="edu"><h3>M.S. Information Systems</h3><div class="org">Santa Clara University</div><div class="when">2025 · Focus: AI and Product Analytics</div></div>
+        <div class="edu"><h3>B.E. Electronics and Telecommunication</h3><div class="org">MIT Academy of Engineering, Pune</div><div class="when">2017</div></div>
+        <div class="tags"><span class="tag hot">VP, SCU AI Club</span><span class="tag">Stanford: Mastering GenAI for Product Innovation</span></div>
+      </div>
+      <div class="card reveal">
+        <div class="cert"><i class="fa-brands fa-aws"></i>AWS Certified Data Engineer - Associate<span class="pill">In progress</span></div>
+        <div class="cert"><i class="fa-brands fa-microsoft"></i>Microsoft Azure AI Engineer Associate</div>
+        <div class="cert"><i class="fa-solid fa-people-group"></i>Certified Scrum Product Owner (CSPO)</div>
+        <div class="cert"><i class="fa-solid fa-gears"></i>Workato Automation Pro II</div>
+        <div class="cert"><i class="fa-brands fa-google"></i>Google Data Analytics Professional Certificate</div>
+        <div class="cert"><i class="fa-brands fa-google"></i>Google Project Management Certificate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <h2>Let's build something reliable</h2>
+      <p>I'm looking for data engineering, analytics engineering and applied AI roles in the Bay Area, Seattle, Dallas, Austin or Atlanta. I'd love to hear what you're working on.</p>
+      <div class="btns" style="justify-content:center">
+        <a class="btn" href="mailto:ajinkyadesai11@gmail.com"><i class="fa-solid fa-envelope"></i>ajinkyadesai11@gmail.com</a>
+        <a class="btn line" href="https://www.linkedin.com/in/ajinkyandesai/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i>Connect on LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Ajinkya Desai · Built with care in the Bay Area</footer>
+<button class="icon-btn top" id="top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
 <script>
 (function(){
-  const menu   = document.querySelector('.menu');
-  const burger = document.querySelector('.icon-nav');
-  const links  = [...document.querySelectorAll('.menu a[href^="#"]')];
-  if (!menu || !burger) return;
+  var root=document.documentElement, tb=document.getElementById('theme');
+  function setIcon(){var d=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);tb.innerHTML=d?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-moon"></i>';}
+  try{var s=localStorage.getItem('theme');if(s)root.setAttribute('data-theme',s);}catch(e){}
+  setIcon();
+  tb.onclick=function(){var d=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);var n=d?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}setIcon();};
 
-  function toggleMenu(e){
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    e.stopPropagation();
-    menu.classList.toggle('is-open');
-  }
-  // CHANGE: single 'click' listener
-  burger.addEventListener('click', toggleMenu, {passive:false});
+  var links=document.getElementById('links');
+  document.getElementById('menu').onclick=function(){links.classList.toggle('open');};
+  links.querySelectorAll('a').forEach(function(a){a.onclick=function(){links.classList.remove('open');};});
 
-  function setActive(hash){
-    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === hash));
-  }
-  function onLinkTap(a){
-    return function(e){
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      e.stopPropagation();
-      const id = a.getAttribute('href');
-      const target = document.querySelector(id);
-      if (target){
-        target.scrollIntoView({ behavior:'smooth', block:'start' });
-        history.replaceState(null, null, id);
-        setActive(id);
-      }
-      menu.classList.remove('is-open');
-    };
-  }
-  // CHANGE: single 'click' listener
-  links.forEach(a => a.addEventListener('click', onLinkTap(a), {passive:false}));
+  var words=['data pipelines.','dbt models with real tests.','Claude agents with evals.','ERP and CRM integrations.','dashboards leaders trust.'],wi=0,ci=0,del=false,el=document.getElementById('typed');
+  (function tick(){var w=words[wi];el.textContent=w.slice(0,ci);
+    if(!del&&ci<w.length){ci++;setTimeout(tick,70);}
+    else if(!del){del=true;setTimeout(tick,1600);}
+    else if(ci>0){ci--;setTimeout(tick,35);}
+    else{del=false;wi=(wi+1)%words.length;setTimeout(tick,300);}})();
 
-  const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  const io = new IntersectionObserver(entries => {
-    const v = entries.filter(e => e.isIntersecting)
-                     .sort((a,b)=> b.intersectionRatio - a.intersectionRatio)[0];
-    if (v) setActive('#' + v.target.id);
-  }, { rootMargin:'0px 0px -60% 0px', threshold:[0.25,0.6] });
-  sections.forEach(s => io.observe(s));
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');
+    e.target.querySelectorAll('[data-count]').forEach(function(n){var t=+n.dataset.count,s=n.dataset.suffix||'',c=0,st=Math.max(1,Math.ceil(t/40));var iv=setInterval(function(){c=Math.min(t,c+st);n.textContent=c+s;if(c>=t)clearInterval(iv);},30);});
+    io.unobserve(e.target);}});},{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(function(r){io.observe(r);});
 
-  if (location.hash) setActive(location.hash);
+  var secs=['about','experience','projects','credentials','contact'].map(function(id){return document.getElementById(id);}),navA=links.querySelectorAll('a'),top=document.getElementById('top');
+  addEventListener('scroll',function(){var y=scrollY+120;secs.forEach(function(s,i){navA[i].classList.toggle('active',y>=s.offsetTop&&y<s.offsetTop+s.offsetHeight);});top.classList.toggle('show',scrollY>600);});
+  top.onclick=function(){scrollTo({top:0,behavior:'smooth'});};
+  document.getElementById('yr').textContent=new Date().getFullYear();
 })();
 </script>
-
 </body>
 </html>
