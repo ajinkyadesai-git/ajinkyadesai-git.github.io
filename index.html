@@ -141,6 +141,18 @@ section{padding:90px 0}
 .chip{display:inline-block;padding:5px 11px;margin:0 6px 6px 0;border-radius:8px;font-size:.82rem;font-weight:600;border:1px solid var(--line);background:var(--bg);transition:.2s}
 .chip:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-2px)}
 
+/* experience tabs */
+.xtabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.xtabs button{font:700 .95rem Mulish,sans-serif;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 18px;min-height:44px;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.xtabs button:hover{color:var(--brand);transform:translateY(-2px)}
+.xtabs button.on{color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand2));border-color:transparent;box-shadow:0 8px 20px var(--glow)}
+.xtabs button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.xpane{animation:xin .35s ease}
+.xpane h3{font-size:1.45rem}
+.xmeta{color:var(--brand);font-weight:700;margin:6px 0 14px}
+.xpane ul{margin-left:18px;color:var(--muted)}
+.xpane li{margin-bottom:8px}
+@keyframes xin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 /* timeline */
 .timeline{position:relative;margin-left:10px}
 .timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:3px;border-radius:3px;background:linear-gradient(var(--brand),var(--brand2),var(--sky))}
@@ -309,39 +321,14 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:30px 0 40px
 <section id="experience">
   <div class="wrap">
     <div class="kicker">Experience</div>
-    <h2 class="title reveal">The journey so far</h2>
-    <div class="timeline">
-      <div class="tl reveal"><div class="card">
-        <div class="tl-head"><div><h3>Associate Consultant (Data &amp; Integrations)</h3><div class="org">Connor Group</div></div><div class="when">Sep 2025 - Oct 2026 · Bay Area</div></div>
-        <ul>
-          <li>Built Python, Workato and Boomi integrations between NetSuite, Salesforce and HubSpot, cutting manual processing by about 70%.</li>
-          <li>Maintained 12+ production API integrations across 6 record types with validation and exception handling.</li>
-          <li>Built weekly procure-to-pay validation metrics for a Fortune 100 technology client and led an internal GenAI prototype over NetSuite and Snowflake data.</li>
-        </ul>
-      </div></div>
-      <div class="tl reveal"><div class="card">
-        <div class="tl-head"><div><h3>Data Analyst Intern (Data Engineering)</h3><div class="org">Miller Center · eWAKA</div></div><div class="when">Dec 2024 - Sep 2025 · Santa Clara</div></div>
-        <ul>
-          <li>Unified 6 siloed sources (GPS, battery APIs, delivery platforms) with Python ETL for a Kenya-based EV fleet startup.</li>
-          <li>Automated 10+ daily data quality checks in SQL, Python and BigQuery, reducing operational errors about 80%.</li>
-          <li>Metabase dashboards saved the ops team 10+ hours a week and supported 18% higher fleet uptime.</li>
-        </ul>
-      </div></div>
-      <div class="tl reveal"><div class="card">
-        <div class="tl-head"><div><h3>Technical Product Program Management Intern</h3><div class="org">Miller Center · BoxPower</div></div><div class="when">Jul 2024 - Dec 2024 · Santa Clara</div></div>
-        <ul><li>Built 3 SQL and Python ETL pipelines for forecasting and pricing analysis, plus 4 Tableau dashboards for executives.</li></ul>
-      </div></div>
-      <div class="tl reveal"><div class="card">
-        <div class="tl-head"><div><h3>Practicum: GenAI and Analytics</h3><div class="org">Palo Alto Networks</div></div><div class="when">Feb 2024 - Jun 2024 · Santa Clara</div></div>
-        <ul><li>Standardized BigQuery datasets and a shared KPI tree of 12+ metrics in Tableau, cutting recurring benchmarking effort by about 80%.</li></ul>
-      </div></div>
-      <div class="tl reveal"><div class="card">
-        <div class="tl-head"><div><h3>Technical Consultant L1 (Software Engineer)</h3><div class="org">Mastek (formerly Evosys)</div></div><div class="when">Apr 2019 - Oct 2021 · Ahmedabad</div></div>
-        <ul>
-          <li>Shipped native (Java/Android, Swift/iOS) and React Native apps for 5+ enterprise EMEA clients, with Java REST APIs to Oracle databases.</li>
-          <li>Wrote the SQL behind product-analytics dashboards, improving stakeholder visibility by 15%.</li>
-        </ul>
-      </div></div>
+    <h2 class="title reveal">Where I've shipped</h2>
+    <div class="card reveal">
+      <div class="xtabs" role="tablist" id="xtabs"><button role="tab" id="xt0" aria-controls="xp0" class="on">Connor Group</button><button role="tab" id="xt1" aria-controls="xp1">eWAKA</button><button role="tab" id="xt2" aria-controls="xp2">BoxPower</button><button role="tab" id="xt3" aria-controls="xp3">Palo Alto Networks</button><button role="tab" id="xt4" aria-controls="xp4">Mastek</button></div>
+      <div class="xpane" role="tabpanel" id="xp0" aria-labelledby="xt0"><h3>Associate Consultant (Data &amp; Integrations)</h3><div class="xmeta">Connor Group · Sep 2025 - Oct 2026 · Bay Area</div><ul><li>Built Python, Workato and Boomi integrations between NetSuite, Salesforce and HubSpot, cutting manual processing by about 70%.</li> <li>Maintained 12+ production API integrations across 6 record types with validation and exception handling.</li> <li>Built weekly procure-to-pay validation metrics for a Fortune 100 technology client and led an internal GenAI prototype over NetSuite and Snowflake data.</li></ul></div>
+      <div class="xpane" role="tabpanel" id="xp1" aria-labelledby="xt1" hidden><h3>Data Analyst Intern (Data Engineering)</h3><div class="xmeta">Miller Center · eWAKA · Dec 2024 - Sep 2025 · Santa Clara</div><ul><li>Unified 6 siloed sources (GPS, battery APIs, delivery platforms) with Python ETL for a Kenya-based EV fleet startup.</li> <li>Automated 10+ daily data quality checks in SQL, Python and BigQuery, reducing operational errors about 80%.</li> <li>Metabase dashboards saved the ops team 10+ hours a week and supported 18% higher fleet uptime.</li></ul></div>
+      <div class="xpane" role="tabpanel" id="xp2" aria-labelledby="xt2" hidden><h3>Technical Product Program Management Intern</h3><div class="xmeta">Miller Center · BoxPower · Jul 2024 - Dec 2024 · Santa Clara</div><ul><li>Built 3 SQL and Python ETL pipelines for forecasting and pricing analysis, plus 4 Tableau dashboards for executives.</li></ul></div>
+      <div class="xpane" role="tabpanel" id="xp3" aria-labelledby="xt3" hidden><h3>Practicum: GenAI and Analytics</h3><div class="xmeta">Palo Alto Networks · Feb 2024 - Jun 2024 · Santa Clara</div><ul><li>Standardized BigQuery datasets and a shared KPI tree of 12+ metrics in Tableau, cutting recurring benchmarking effort by about 80%.</li></ul></div>
+      <div class="xpane" role="tabpanel" id="xp4" aria-labelledby="xt4" hidden><h3>Technical Consultant L1 (Software Engineer)</h3><div class="xmeta">Mastek (formerly Evosys) · Apr 2019 - Oct 2021 · Ahmedabad</div><ul><li>Shipped native (Java/Android, Swift/iOS) and React Native apps for 5+ enterprise EMEA clients, with Java REST APIs to Oracle databases.</li> <li>Wrote the SQL behind product-analytics dashboards, improving stakeholder visibility by 15%.</li></ul></div>
     </div>
   </div>
 </section>
@@ -461,6 +448,10 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:30px 0 40px
   addEventListener('scroll',function(){var y=scrollY+120;secs.forEach(function(s,i){navA[i].classList.toggle('active',y>=s.offsetTop&&y<s.offsetTop+s.offsetHeight);});top.classList.toggle('show',scrollY>600);});
   top.onclick=function(){scrollTo({top:0,behavior:'smooth'});};
   document.getElementById('yr').textContent=new Date().getFullYear();
+  (function(){var tb=document.getElementById('xtabs');if(!tb)return;var bs=tb.querySelectorAll('button');
+    function sel(i,f){bs.forEach(function(b,j){var on=i===j;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById('xp'+j).hidden=!on;});if(f)bs[i].focus();}
+    bs.forEach(function(b,i){b.onclick=function(){sel(i)};b.onkeydown=function(e){if(e.key==='ArrowRight')sel((i+1)%bs.length,1);if(e.key==='ArrowLeft')sel((i-1+bs.length)%bs.length,1);};});sel(0);})();
+
   (function(){var g=document.getElementById('bars');if(!g)return;var n=56,cols=['var(--brand)','var(--brand2)','var(--sky)','var(--mint)'],L=[],h='';
     for(var i=0;i<n;i++){var a=i/n*Math.PI*2;h+='<line stroke="'+cols[Math.floor(i/n*4)]+'" x1="0" y1="0" x2="0" y2="0"/>';L.push(a);}
     g.innerHTML=h;var ls=g.children,red=matchMedia('(prefers-reduced-motion: reduce)').matches,r0=56.6;
