@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Ajinkya Desai | Data &amp; AI Engineer</title>
 <meta name="description" content="Ajinkya Desai, data and AI engineer in the Bay Area. Data pipelines, API integrations and Claude agents with evals." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://ajinkyadesai-git.github.io/" />
+<meta property="og:title" content="Ajinkya Desai | Data & AI Engineer" />
+<meta property="og:description" content="Data pipelines, dbt models with real tests and Claude agents with evals. 4+ years across software, data and consulting in the Bay Area." />
+<meta property="og:image" content="https://ajinkyadesai-git.github.io/images/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="627" />
+<meta property="og:image:alt" content="Ajinkya Desai, Data and AI Engineer" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://ajinkyadesai-git.github.io/images/og-image.png" />
+<meta name="author" content="Ajinkya Desai" />
 <meta name="theme-color" content="#b0623f" />
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png" />
@@ -85,6 +96,18 @@ nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-betw
 .photo::after{content:"";position:absolute;inset:-6px;border-radius:50%;background:var(--bg)}
 .photo img{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;object-fit:cover}
 @keyframes spin{to{transform:rotate(360deg)}}
+.viz{position:absolute;inset:-10%;width:120%;height:120%;z-index:0;overflow:visible;pointer-events:none}
+.viz line{stroke-width:1.1;stroke-linecap:round}
+.viz .orb{transform-origin:60px 60px;animation:spin 14s linear infinite}
+.viz .orb2{transform-origin:60px 60px;animation:spin 22s linear infinite reverse}
+.viz .ring2{fill:none;stroke:var(--line);stroke-width:.35;stroke-dasharray:1.2 1.6}
+.viz .pk{fill:var(--brand)}.viz .pk2{fill:var(--sky)}
+.photo .badge.t4{top:-6%;right:2%;animation-delay:-3s}
+.spark{display:flex;align-items:flex-end;gap:2px;height:16px}
+.spark i{display:block;width:4px;border-radius:2px;background:var(--brand2);animation:eq 1.2s ease-in-out infinite}
+.spark i:nth-child(2){animation-delay:-.3s;background:var(--brand)}.spark i:nth-child(3){animation-delay:-.6s;background:var(--sky)}.spark i:nth-child(4){animation-delay:-.9s;background:var(--mint)}
+@keyframes eq{0%,100%{height:30%}50%{height:100%}}
+
 .badge{position:absolute;z-index:2;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:14px;padding:8px 12px;font-weight:800;font-size:.85rem;display:flex;gap:8px;align-items:center;animation:bob 4s ease-in-out infinite}
 .badge i{color:var(--brand)}
 .badge.t1{top:6%;left:-12%}.badge.t2{bottom:10%;right:-14%;animation-delay:-2s}.badge.t3{bottom:-4%;left:4%;animation-delay:-1s}
@@ -231,10 +254,15 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:30px 0 40px
       </div>
     </div>
     <div class="photo">
-      <img src="images/profile.jpg" alt="Ajinkya Desai" />
+      <svg class="viz" viewBox="0 0 120 120" aria-hidden="true"><g id="bars"></g>
+        <circle class="ring2" cx="60" cy="60" r="59"/>
+        <g class="orb"><circle class="pk" cx="60" cy="1" r="1.3"/><circle class="pk2" cx="60" cy="119" r="1"/></g>
+        <g class="orb2"><circle class="pk2" cx="1" cy="60" r="1.1"/></g></svg>
+            <img src="images/profile.jpg" alt="Ajinkya Desai" />
       <div class="badge t1"><i class="fa-solid fa-database"></i>Data pipelines</div>
       <div class="badge t2"><i class="fa-solid fa-robot"></i>AI agents</div>
       <div class="badge t3"><i class="fa-solid fa-plug"></i>Integrations</div>
+      <div class="badge t4"><span class="spark"><i></i><i></i><i></i><i></i></span>Analytics</div>
     </div>
   </div>
 </header>
@@ -433,6 +461,14 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:30px 0 40px
   addEventListener('scroll',function(){var y=scrollY+120;secs.forEach(function(s,i){navA[i].classList.toggle('active',y>=s.offsetTop&&y<s.offsetTop+s.offsetHeight);});top.classList.toggle('show',scrollY>600);});
   top.onclick=function(){scrollTo({top:0,behavior:'smooth'});};
   document.getElementById('yr').textContent=new Date().getFullYear();
+  (function(){var g=document.getElementById('bars');if(!g)return;var n=56,cols=['var(--brand)','var(--brand2)','var(--sky)','var(--mint)'],L=[],h='';
+    for(var i=0;i<n;i++){var a=i/n*Math.PI*2;h+='<line stroke="'+cols[Math.floor(i/n*4)]+'" x1="0" y1="0" x2="0" y2="0"/>';L.push(a);}
+    g.innerHTML=h;var ls=g.children,red=matchMedia('(prefers-reduced-motion: reduce)').matches,r0=56.6;
+    function draw(t){for(var i=0;i<n;i++){var a=L[i],v=red?.5:(.5+.5*Math.sin(t/600+i*.55)*Math.cos(t/1300+i*.21)),len=1+v*4.2,c=Math.cos(a),s=Math.sin(a);
+      ls[i].setAttribute('x1',60+c*r0);ls[i].setAttribute('y1',60+s*r0);ls[i].setAttribute('x2',60+c*(r0+len));ls[i].setAttribute('y2',60+s*(r0+len));}
+      if(!red)requestAnimationFrame(draw);}
+    draw(0);})();
+
 })();
 </script>
 </body>
