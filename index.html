@@ -135,6 +135,11 @@ section{padding:90px 0}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .tag{padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:700;background:var(--bg2);color:var(--ink);border:1px solid var(--line)}
 .tag.hot{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border:0}
+.lvl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.lvl-tag{font-weight:800;font-size:.8rem;padding:4px 12px;border-radius:999px;border:1.5px solid var(--brand);color:var(--brand)}
+.lvl-tag.strong{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-color:transparent}
+.lvl-note{color:var(--muted);font-size:.85rem}
+.chip.strong{background:var(--bg2);border-color:color-mix(in srgb,var(--brand) 45%,var(--line));font-weight:700}
 .skill-group{margin-bottom:16px}
 .skill-group h4{font-size:.95rem;display:flex;gap:8px;align-items:center;margin-bottom:8px}
 .skill-group h4 i{color:var(--brand)}
@@ -299,16 +304,13 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:30px 0 40px
         </div>
       </div>
       <div class="card reveal">
-        <div class="skill-group"><h4><i class="fa-solid fa-code"></i>Languages</h4>
-          <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Java</span><span class="chip">React</span></div>
-        <div class="skill-group"><h4><i class="fa-solid fa-database"></i>Data</h4>
-          <span class="chip">Databricks</span><span class="chip">PySpark</span><span class="chip">Delta</span><span class="chip">dbt</span><span class="chip">Kafka</span><span class="chip">Airflow</span><span class="chip">BigQuery</span><span class="chip">Snowflake</span></div>
-        <div class="skill-group"><h4><i class="fa-solid fa-cloud"></i>Cloud and backend</h4>
-          <span class="chip">AWS Lambda</span><span class="chip">S3</span><span class="chip">DynamoDB</span><span class="chip">EventBridge</span><span class="chip">Terraform</span><span class="chip">Docker</span><span class="chip">FastAPI</span></div>
-        <div class="skill-group"><h4><i class="fa-solid fa-robot"></i>AI</h4>
-          <span class="chip">Claude API</span><span class="chip">Tool-use agents</span><span class="chip">MCP</span><span class="chip">RAG</span><span class="chip">Evals</span><span class="chip">LangGraph</span></div>
-        <div class="skill-group"><h4><i class="fa-solid fa-chart-column"></i>BI and integrations</h4>
-          <span class="chip">Tableau</span><span class="chip">Looker</span><span class="chip">Metabase</span><span class="chip">Workato</span><span class="chip">Boomi</span><span class="chip">NetSuite</span><span class="chip">Salesforce</span><span class="chip">HubSpot</span></div>
+        <div class="lvl"><span class="lvl-tag strong">Strong</span><span class="lvl-note">Built in production or end to end, happy to go deep</span></div>
+        <div class="skill-group"><h4><i class="fa-solid fa-database"></i>Data engineering</h4><span class="chip strong">SQL</span><span class="chip strong">Python</span><span class="chip strong">dbt</span><span class="chip strong">Databricks</span><span class="chip strong">PySpark</span><span class="chip strong">Delta MERGE</span></div>
+        <div class="skill-group"><h4><i class="fa-solid fa-plug"></i>Integrations</h4><span class="chip strong">Workato</span><span class="chip strong">Boomi</span><span class="chip strong">NetSuite</span><span class="chip strong">Salesforce</span><span class="chip strong">HubSpot</span><span class="chip strong">REST APIs</span></div>
+        <div class="skill-group"><h4><i class="fa-solid fa-robot"></i>AI and backend</h4><span class="chip strong">Claude tool-use agents</span><span class="chip strong">Evals</span><span class="chip strong">FastAPI</span><span class="chip strong">AWS Lambda</span><span class="chip strong">S3</span></div>
+        <div class="skill-group"><h4><i class="fa-solid fa-chart-column"></i>BI</h4><span class="chip strong">Tableau</span><span class="chip strong">Looker</span></div>
+        <div class="lvl" style="margin-top:22px"><span class="lvl-tag">Working knowledge</span><span class="lvl-note">Used in projects, comfortable with the docs open</span></div>
+        <div class="skill-group"><span class="chip">Kafka</span><span class="chip">Airflow</span><span class="chip">Snowflake</span><span class="chip">BigQuery</span><span class="chip">Terraform</span><span class="chip">Docker</span><span class="chip">DynamoDB</span><span class="chip">EventBridge</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Java</span><span class="chip">MCP</span><span class="chip">RAG</span><span class="chip">LangGraph</span><span class="chip">Metabase</span></div>
       </div>
     </div>
   </div>
