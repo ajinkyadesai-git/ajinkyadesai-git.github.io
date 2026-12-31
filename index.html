@@ -285,7 +285,7 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:30px 0 40px
     <div class="stat"><i class="fa-solid fa-briefcase"></i><div class="num" data-count="4" data-suffix="+">4+</div><p>Years experience</p></div>
     <div class="stat"><i class="fa-solid fa-layer-group"></i><div class="num" data-count="15" data-suffix="K">15K</div><p>Jobs ingested daily</p></div>
     <div class="stat"><i class="fa-solid fa-plug-circle-check"></i><div class="num" data-count="12" data-suffix="+">12+</div><p>Production integrations</p></div>
-    <div class="stat"><i class="fa-solid fa-bullseye"></i><div class="num" data-count="98" data-suffix="%">98%</div><p>Agent eval accuracy (56/57)</p></div>
+    <div class="stat"><i class="fa-solid fa-bullseye"></i><div class="num" data-count="96" data-suffix="%">96%</div><p>SQL agent eval accuracy (55/57)</p></div>
   </div>
 </div>
 
@@ -344,15 +344,15 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:30px 0 40px
           <div class="sub">Open-source job market data platform and AI agent</div>
           <p>A daily pipeline that pulls open jobs from 74 companies into S3 and Databricks (Auto Loader, idempotent Delta MERGE), models them with dbt and links them to public Department of Labor wage filings. A full-stack app on AWS serves it, and a Claude SQL agent answers questions over the data.</p>
           <div class="tags"><span class="tag">Databricks</span><span class="tag">dbt</span><span class="tag">FastAPI</span><span class="tag">AWS Lambda</span><span class="tag">React</span><span class="tag">Terraform</span><span class="tag">Claude</span></div>
-          <a class="more" href="https://github.com/ajinkyadesai-git" target="_blank" rel="noopener">View on GitHub <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="more" href="https://ajinkyadesai-git.github.io/job-radar" target="_blank" rel="noopener">Live demo <i class="fa-solid fa-arrow-right"></i></a> <a class="more" href="https://github.com/ajinkyadesai-git/job-radar" target="_blank" rel="noopener">View on GitHub <i class="fa-solid fa-arrow-right"></i></a>
         </div>
         <div class="metrics">
           <div class="metric"><b>~15K</b><span>open jobs ingested daily</span></div>
           <div class="metric"><b>53</b><span>dbt data tests gating 9 models</span></div>
           <div class="metric"><b>554K</b><span>wage filings linked, 96% match</span></div>
-          <div class="metric"><b>56/57</b><span>SQL agent eval accuracy</span></div>
+          <div class="metric"><b>55/57</b><span>SQL agent eval accuracy</span></div>
           <div class="metric"><b>235</b><span>Python tests in CI</span></div>
-          <div class="metric"><b>17x</b><span>cheaper on Haiku, 40/40 held</span></div>
+          <div class="metric"><b>30/30</b><span>questions routed right by the multi-agent router</span></div>
         </div>
       </div>
       <div class="card proj reveal">
